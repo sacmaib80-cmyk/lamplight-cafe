@@ -637,3 +637,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #walkjoy i { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; border-radius: 50%; background: rgba(251, 245, 234, .8); }
 #walkhelp { position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; margin: 0; padding: 7px 16px; border-radius: 20px; background: rgba(10, 8, 6, .6); color: #f3e4c4; font: 500 15px var(--th); pointer-events: none; animation: walkHelp 2.4s ease-in-out infinite; }
 @keyframes walkHelp { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+
+/* ---------------- ปุ่มถัดไป (1 ธ.ค.): ระดับง่าย Luna/ตัวละครรอให้กดก่อนพูดประโยคต่อไป · ทรงเดียวกับปุ่มส่ง (กรอบเหลี่ยม หัวลูกศร) ---------------- */
+.sub .next, #scene .next { display: flex; align-items: center; gap: 6px; margin: 8px 0 0 auto; height: 34px; padding: 0 10px 0 14px; border-radius: 5px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--cream); font: 600 14.5px var(--th); cursor: pointer; animation: nextIn .3s ease-out; }
+.sub .next[hidden], #scene .next[hidden] { display: none; }
+.sub .next svg { width: 13px; height: 13px; animation: nextNudge 1.4s ease-in-out infinite; }
+@keyframes nextIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes nextNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@media (min-width: 521px) { .sub .next, #scene .next { margin: 10px auto 0; } }
