@@ -278,7 +278,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
   .receipt .total { font-size: 13px; }
   .napkin { left: 10px; top: 76px; width: 160px; padding: 12px 12px 10px; }
   .napkin span { font-size: 24px; }
-  .talk { width: calc(100vw - 16px); gap: 6px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  /* 1 ธ.ค. เจ้าของ: ช่องพิมพ์ชิดขอบล่างจอเกิน กดยาก (ชนแถบปัดกลับหน้าหลักของมือถือ) → ยกขึ้นพ้นขอบปลอดภัย 18 px + ช่องสูงขึ้น */
+  .talk { width: calc(100vw - 16px); gap: 6px; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
   .sub { padding: 0 4px; }
   .sub .who { font-size: 17px; }
   .sub .en { font-size: 18px; }
@@ -293,8 +294,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
   .sub .gl b { font-size: 13.5px; }
   .sub .gl i { margin: 0 2px; }
   .chip i { font-size: 11.5px; }
-  .say { padding: 4px 4px 4px 12px; gap: 6px; }
-  .say input { font-size: 17px; }
+  .say { padding: 4px 4px 4px 12px; gap: 6px; min-height: 52px; }
+  .say input { font-size: 17px; min-height: 42px; }
   .say input::placeholder { font-size: 13.5px; }
   .pen .red { font-size: 21px; }
   .title { background: linear-gradient(180deg, rgba(18, 12, 9, .3), rgba(18, 12, 9, .92) 40%); align-items: flex-end; padding-bottom: 20px; }
@@ -584,7 +585,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #scene .endcard h2 { margin: 4px 0 10px; font: 700 30px Mali, sans-serif; } #scene .endcard .kicker { margin: 0; color: #9a6a2c; }
 #scene .endcard .call { font-weight: 600; color: #b8402c; } #scene .endcard .next { color: #6b5f55; }
 #scene .endcard .again { margin-top: 10px; padding: 9px 20px; border-radius: 4px; border: 0; background: #2b2119; color: #fbf5ea; font: 600 15px Mali, sans-serif; }
-@media (max-width: 520px) { #scene .portrait { bottom: 250px; height: 46vh; } }
+@media (max-width: 520px) { #scene .portrait { bottom: 250px; height: 46vh; } #scene .talk { bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); } #scene .say { min-height: 52px; } }
 
 /* หน้าคุยรอบ 3 (เหมือนร้าน): กระดาษครีม = คนที่คุยด้วย · การ์ดฝั่งเรา = กรอบเข้มบรรทัดเดียว ไทยขึ้นเฉพาะใบที่แตะ · แตะคำสีอำพันดูคำแปล · คอมอยู่กลาง */
 #scene .talk { width: min(760px, calc(100vw - 24px)); gap: 8px; }
@@ -648,6 +649,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 /* ตอนนิ้วสอนแตะคำยังขึ้นอยู่ (5 ประโยคแรก): ปุ่มถัดไปเลื่อนลงให้พ้นมือที่ห้อยใต้คำ
    (1 ธ.ค. ประโยคสั้นบรรทัดเดียวบนมือถือ มือทับคำว่า "ถัดไป" มือใหม่จะนึกว่ามือบอกให้กดปุ่ม ไม่ใช่แตะคำ) */
 .sub .en:has(.hand) ~ .next, #scene .en:has(.hand) ~ .next { margin-top: 44px; }
+/* ระดับง่าย: จองที่ปุ่มถัดไปไว้ตลอด (ซ่อนแค่ภาพ) กล่องคุยจะไม่สูงขึ้น-เตี้ยลงทุกครั้งที่ปุ่มโผล่/หาย (เดิมกระโดด 40–50 px) */
+.talk.paced .sub .next[hidden], #scene .talk.paced .next[hidden] { display: flex !important; visibility: hidden; }
 
 /* ฉากคุยภาพตัวละคร (1 ธ.ค.): พื้นหลังโปร่ง เห็นสถานที่จริงในเมือง (ภาพตัวละครพื้นใส) ขอบจอมืดลงให้อ่านง่าย */
 #scene { background: radial-gradient(115% 90% at 50% 38%, rgba(18, 12, 9, .08), rgba(14, 10, 8, .5) 55%, rgba(10, 7, 5, .86) 100%); }
