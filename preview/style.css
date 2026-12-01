@@ -648,3 +648,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 
 /* ฉากคุยภาพตัวละคร (1 ธ.ค.): พื้นหลังโปร่ง เห็นสถานที่จริงในเมือง (ภาพตัวละครพื้นใส) ขอบจอมืดลงให้อ่านง่าย */
 #scene { background: radial-gradient(115% 90% at 50% 38%, rgba(18, 12, 9, .08), rgba(14, 10, 8, .5) 55%, rgba(10, 7, 5, .86) 100%); }
+
+/* รอกดถัดไป: การ์ดคำตอบ + บรรทัดคำแนะนำ ยังไม่ขึ้น (คำถามที่ต้องตอบยังไม่มา) */
+.talk.wait-next .chips, .talk.wait-next .tip { opacity: 0; transform: translateY(6px); pointer-events: none; }
