@@ -347,6 +347,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 .sub .trall { display: inline-block; margin: 6px 0 0; padding: 0; color: #8a7d6d; font-size: 12.5px; }
 .you { align-self: flex-end; text-align: right; max-width: 86%; font-size: 14.5px; }
 .you .ok { display: block; margin-top: 2px; font: 500 13px var(--th); color: #a8dcb0; }
+.you .spell { display: block; margin-top: 3px; font: 500 13.5px var(--th); color: #f2d6a8; }
+.you .spell b { font: 800 15px var(--en); color: var(--amber); cursor: pointer; margin-right: 2px; }
 .tip { text-align: left; align-self: stretch; }
 @media (max-width: 520px) {
   .sub { max-width: 100%; padding: 8px 12px 9px; }
