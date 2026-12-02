@@ -737,7 +737,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 .stars3 { display: flex; justify-content: center; gap: 8px; margin: 8px 0 2px; }
 .stars3 .star { display: flex; flex-direction: column; align-items: center; flex: 1 1 0; max-width: 170px; text-align: center; }
 .stars3 .star svg { width: 56px; height: 56px; fill: #ebe1cd; stroke: #bba685; stroke-width: 1.25; stroke-linejoin: round; }
-.stars3 .star.on svg { fill: var(--amber); stroke: #c98a2e; animation: starpop .7s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--d); }
+.stars3 .sw { position: relative; display: grid; place-items: center; }
+.stars3 .star.on svg { fill: var(--amber); stroke: #c98a2e; animation: starin .8s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: var(--d); }
+@keyframes starin { 0% { transform: scale(1); fill: #ebe1cd; stroke: #bba685; } 30% { transform: scale(.72) rotate(-14deg); fill: #ebe1cd; stroke: #bba685; } 62% { transform: scale(1.38) rotate(8deg); fill: var(--amber); stroke: #c98a2e; } 100% { transform: scale(1) rotate(0); fill: var(--amber); stroke: #c98a2e; } }
+.stars3 .ring { position: absolute; inset: 4px; border-radius: 50%; border: 3px solid var(--amber); opacity: 0; pointer-events: none; animation: starring .6s ease-out both; animation-delay: calc(var(--d) + .42s); }
+@keyframes starring { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+.stars3 .sp { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; background: #ffcf7f; opacity: 0; pointer-events: none; animation: starspark .7s ease-out both; animation-delay: calc(var(--d) + .42s); }
+@keyframes starspark { 0% { transform: rotate(var(--a)) translateY(-10px) rotate(45deg) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-40px) rotate(45deg) scale(.2); opacity: 0; } }
+.stars3 .star.on b { animation: starlabel .5s ease-out both; animation-delay: calc(var(--d) + .4s); }
+@keyframes starlabel { 0% { color: #a3927e; } 100% { color: inherit; } }
+.you.pop { animation: yourise .38s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes yourise { 0% { opacity: 0; transform: translateY(18px) scale(.94); } 100% { opacity: 1; transform: none; } }
 .stars3 b { margin-top: 2px; font: 600 15px var(--th); }
 .stars3 small { font: 400 12.5px/1.35 var(--th); color: #7a6656; }
 .starnote { margin: 6px 0 12px; text-align: center; font: 400 14.5px/1.5 var(--th); color: #5c4a3c; }
@@ -757,4 +767,4 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 .roast .best svg { width: 12px; height: 12px; fill: none; stroke: #b39a7c; stroke-width: 2; stroke-linejoin: round; }
 .roast .best i.on svg { fill: var(--amber); stroke: #c98a2e; }
 @media (max-width: 520px) { .startrack { padding: 5px 6px; } .startrack svg { width: 18px; height: 18px; } .stars3 .star svg { width: 46px; height: 46px; } .stars3 b { font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { .startrack i.pop svg, .stars3 .star.on svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .startrack i.pop svg, .stars3 .star.on svg, .stars3 .ring, .stars3 .sp, .stars3 .star.on b, .you.pop { animation: none; } }
