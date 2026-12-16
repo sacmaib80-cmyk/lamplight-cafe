@@ -5,6 +5,10 @@
   --mono: "Courier Prime", "Courier New", monospace;
 }
 * { -webkit-tap-highlight-color: transparent; }   /* มือถือ: ไม่ให้มีกรอบฟ้าวาบตอนแตะ */
+/* มือถือ: แตะคำแล้ว Chrome คลุมสีฟ้า + เด้งแถบค้นหา Google (Touch to Search) จนแตะคำต่อไม่ได้ (เจ้าของเจอ 16 ธ.ค.)
+   → ทั้งเกมเลือกเป็นข้อความไม่ได้ · เว้นช่องพิมพ์ และหน้าซื้อ (คัดลอก LINE ID ได้) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, .shop { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 html, body { margin: 0; height: 100%; background: #1b1512; overflow: hidden; font-family: var(--th); color: var(--cream); overscroll-behavior: none; }
 #stage { position: fixed; inset: 0; touch-action: none; }
 #stage canvas { display: block; width: 100%; height: 100%; }
@@ -492,8 +496,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 }
 @media (max-width: 520px) { .sub { padding: 8px 13px 10px; } .sub .en { font-size: 19px; } }
 /* การ์ดฝั่งเราขึ้นหลัง Luna พูดจบ (ทีละอย่าง) · ค่อยๆ ขึ้น ไม่กระตุก */
-.talk .chips { transition: opacity .35s ease, transform .35s ease; }
-.talk.luna-talking .chips { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.talk .chips, .talk .tip { transition: opacity .35s ease, transform .35s ease; }
+.talk.luna-talking .chips, .talk.luna-turn .chips, .talk.luna-turn .tip { opacity: 0; transform: translateY(6px); pointer-events: none; }
 /* เจ้าของ: "กรอบแชท Luna กับตัวช่วยเหมือนกันเกิน" → Luna = กระดาษครีมทึบ · ตัวช่วยฝั่งเรา = กรอบเข้มโปร่ง ตัวหนังสือครีม */
 .chip, .chips .ask { background: rgba(24, 16, 12, .74); color: #fbf5ea; box-shadow: inset 0 0 0 1.5px rgba(251, 245, 234, .5); }
 .chip:hover, .chips .ask:hover { background: rgba(44, 30, 21, .88); }
@@ -667,7 +671,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #scene .wordpop { position: fixed; z-index: 12; display: flex; gap: 6px; align-items: baseline; padding: 5px 11px 6px; background: #2a1d16; color: #fbf5ea; border-radius: 7px; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); font: 400 15px Mali, sans-serif; }
 #scene .wordpop b { font: 800 15.5px Nunito, sans-serif; color: #ffc979; }
 #scene .chips { flex-direction: column; align-items: flex-end; gap: 6px; transition: opacity .35s ease, transform .35s ease; }
-#scene .talk.speaking .chips { opacity: 0; transform: translateY(6px); pointer-events: none; }
+#scene .talk.speaking .chips, #scene .talk.speaking .tip { opacity: 0; transform: translateY(6px); pointer-events: none; }
+#scene .talk .tip { transition: opacity .35s ease, transform .35s ease; }
 #scene .chip { flex: none; max-width: 100%; align-items: flex-end; text-align: right; border: 0; border-radius: 14px 3px 14px 14px; padding: 6px 12px 7px; background: rgba(24, 16, 12, .74); box-shadow: inset 0 0 0 1.5px rgba(251, 245, 234, .5); cursor: pointer; }
 #scene .chip b { font: 700 15.5px Nunito, sans-serif; color: #fbf5ea; }
 #scene .chip i { display: none; font-size: 14px; color: #e3cfae; }
@@ -901,3 +906,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #fpsbox { position: fixed; right: 8px; top: 8px; z-index: 99; max-width: min(520px, 90vw); padding: 6px 10px; border-radius: 4px; background: rgba(0, 0, 0, .72); color: #e9ffe9; font: 600 12px/1.4 var(--mono); pointer-events: none; }
 #gpuwarn { position: fixed; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 98; display: flex; align-items: center; gap: 8px; width: min(560px, 94vw); box-sizing: border-box; padding: 6px 6px 6px 14px; border-radius: 5px; background: #fff3d6; color: #2a1d16; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); font: 500 14px/1.45 var(--th); }
 #gpuwarn p { margin: 0; flex: 1; } #gpuwarn button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: #2a1d16; font-size: 18px; cursor: pointer; }
+
+/* คัตซีนประตูหอ (17 ธ.ค.): คำพูดป้า Hart ที่ประตู ขึ้นล่างจอแบบการ์ดคุย (ยังไม่ต้องตอบ) + ภาพมืดตอนเดินเข้าตึก */
+#doorcap { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); transform: translate(-50%, 8px); z-index: 30; width: min(560px, calc(100vw - 24px)); padding: 9px 14px 10px; background: #fbf5ea; color: #2b2119; border-radius: 3px 14px 14px 14px; box-shadow: 0 2px 0 rgba(0, 0, 0, .28); opacity: 0; transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+#doorcap.on { opacity: 1; transform: translate(-50%, 0); }
+#doorcap .who { margin: 0; font: 700 15px Nunito, sans-serif; color: #9a6a2c; }
+#doorcap .en { margin: 2px 0 0; font: 800 19px/1.34 Nunito, sans-serif; }
+#doorcap .th { margin: 4px 0 0; font: 400 14.5px Mali, sans-serif; color: #5d5148; }
+#walkfade { position: fixed; inset: 0; z-index: 50; background: #0b0807; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+#walkfade.on { opacity: 1; }
