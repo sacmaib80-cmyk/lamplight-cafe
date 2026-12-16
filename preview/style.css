@@ -770,3 +770,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 .roast .best i.on svg { fill: var(--amber); stroke: #c98a2e; }
 @media (max-width: 520px) { .startrack { padding: 5px 6px; } .startrack svg { width: 18px; height: 18px; } .stars3 .star svg { width: 46px; height: 46px; } .stars3 b { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .startrack i.pop svg, .stars3 .star.on svg, .stars3 .ring, .stars3 .sp, .stars3 .star.on b, .you.pop { animation: none; } }
+
+/* ---------- หน้าซื้อเต็มเกม (shop.js · 16 ธ.ค.) ใช้กระดาษแบบหน้าทวน ---------- */
+.shop .paper { max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
+.shop h2 { font-size: 34px; }
+.shop .lead b { font: 700 18px var(--en); color: #a2541f; }
+.shop .perks { margin: 8px 0 12px; padding: 0; list-style: none; font: 400 15px/1.5 var(--th); }
+.shop .perks li { position: relative; padding: 3px 0 3px 22px; }
+.shop .perks li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 9px; height: 5px; border-left: 2px solid #a2541f; border-bottom: 2px solid #a2541f; transform: rotate(-45deg); }
+.shop .pay { display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 14px; padding: 12px 0; border-top: 1.5px dashed #d6c9b3; border-bottom: 1.5px dashed #d6c9b3; }
+.shop .qr { flex: none; width: 148px; }
+.shop .qr svg { display: block; width: 100%; height: auto; }
+.shop .pay ol { margin: 0; padding-left: 18px; font: 400 14px/1.5 var(--th); color: #3b2e25; }
+.shop .pay li { margin-bottom: 6px; }
+.shop .pay small { color: #8a7a6c; font-size: 12.5px; }
+.shop .pay a { color: #a2541f; font-weight: 600; }
+.shop .redeem .send { width: auto; padding: 0 12px; font: 600 14px var(--th); }
+.shop .fb { margin: 6px 0 0; font: 400 14px var(--th); color: var(--red); }
+@media (max-width: 480px) { .shop .pay { flex-direction: column; align-items: center; } .shop .qr { width: 170px; } .shop h2 { font-size: 30px; } }
