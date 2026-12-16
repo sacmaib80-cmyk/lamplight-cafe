@@ -699,6 +699,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #walkhud small { display: block; margin-top: 2px; font-size: 12.5px; color: #6b5f55; }
 #walkjoy { position: fixed; z-index: 31; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 2px solid rgba(251, 245, 234, .55); background: rgba(10, 8, 6, .18); pointer-events: none; }
 #walkjoy i { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; border-radius: 50%; background: rgba(251, 245, 234, .8); }
+/* มือถือ (16 ธ.ค.): วงจอยค้างไว้มุมซ้ายล่างตลอดตอนเดิน · วงใหญ่พอให้นิ้วโป้งลงได้ไม่ต้องเล็ง (132 px) */
+#walkjoy.pad { left: calc(max(18px, env(safe-area-inset-left)) + 8px); top: auto; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 22px); width: 132px; height: 132px; margin: 0; border: 2px solid rgba(251, 245, 234, .7); background: radial-gradient(circle, rgba(10, 8, 6, .1) 40%, rgba(10, 8, 6, .34)); box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+#walkjoy.pad i { width: 56px; height: 56px; background: rgba(251, 245, 234, .92); box-shadow: 0 2px 0 rgba(42, 29, 22, .45); }
+#walkjoy.pad::before { content: ''; position: absolute; left: 50%; top: 9px; width: 0; height: 0; transform: translateX(-50%); border: 7px solid transparent; border-bottom: 9px solid rgba(251, 245, 234, .75); border-top: 0; }
 #walkhelp { position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; margin: 0; padding: 7px 16px; border-radius: 20px; background: rgba(10, 8, 6, .6); color: #f3e4c4; font: 500 15px var(--th); pointer-events: none; animation: walkHelp 2.4s ease-in-out infinite; }
 @keyframes walkHelp { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 
@@ -771,20 +775,129 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 @media (max-width: 520px) { .startrack { padding: 5px 6px; } .startrack svg { width: 18px; height: 18px; } .stars3 .star svg { width: 46px; height: 46px; } .stars3 b { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .startrack i.pop svg, .stars3 .star.on svg, .stars3 .ring, .stars3 .sp, .stars3 .star.on b, .you.pop { animation: none; } }
 
-/* ---------- หน้าซื้อเต็มเกม (shop.js · 16 ธ.ค.) ใช้กระดาษแบบหน้าทวน ---------- */
-.shop .paper { max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
-.shop h2 { font-size: 34px; }
-.shop .lead b { font: 700 18px var(--en); color: #a2541f; }
-.shop .perks { margin: 8px 0 12px; padding: 0; list-style: none; font: 400 15px/1.5 var(--th); }
-.shop .perks li { position: relative; padding: 3px 0 3px 22px; }
-.shop .perks li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 9px; height: 5px; border-left: 2px solid #a2541f; border-bottom: 2px solid #a2541f; transform: rotate(-45deg); }
-.shop .pay { display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 14px; padding: 12px 0; border-top: 1.5px dashed #d6c9b3; border-bottom: 1.5px dashed #d6c9b3; }
-.shop .qr { flex: none; width: 148px; }
+/* ---------- หน้าซื้อเต็มเกม (shop.js · รื้อใหม่ 16 ธ.ค. ค่ำ ตามเจ้าของ #212: ไม่สวย คำยาว ป้ายเด้งไม่ชวนซื้อ) ----------
+   ฉากถนนจริงไปประตูโรงเรียน + 3 คนที่จะได้เจอยืนรอ + กระดาษใบเล็ก (หัว 1 บรรทัด ราคา ปุ่มเดียว) · คำยาวทั้งหมดอยู่หลังปุ่ม i
+   สเกลตัวอักษร 12/14/16/20/28/40 · สีทึบเน้นในจอเดียวไม่เกิน 2 (ปุ่มเขียว + ราคา) */
+.shop { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: end; box-sizing: border-box; padding: 0 0 max(14px, env(safe-area-inset-bottom)); background: #0d0a08; overflow: hidden; }
+.shop .sbg { position: absolute; inset: 0; background: #0d0a08 url(art/shop-street.webp) 50% 40% / cover no-repeat; }
+.shop .sbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(13, 10, 8, .3), rgba(13, 10, 8, .05) 30%, rgba(13, 10, 8, .55) 70%, rgba(13, 10, 8, .9)); }
+.shop .cast { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; width: min(500px, 104vw); margin-bottom: -30px; pointer-events: none; }
+.shop .cast figure { position: relative; flex: none; width: 38%; margin: 0 -6.5%; animation: castin .6s cubic-bezier(.2, .8, .2, 1) both; }
+.shop .cast .c1 { z-index: 2; width: 41%; animation-delay: .07s; }
+.shop .cast .c2 { animation-delay: .14s; }
+.shop .cast img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .5)); user-select: none; }
+.shop .cast figcaption { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%) rotate(-2deg); padding: 1px 10px 3px; background: var(--kraft); color: var(--ink); border-radius: 2px; font: 700 20px/1.1 var(--hand); white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.shop .cast .c1 figcaption { transform: translateX(-50%) rotate(1.5deg); }
+.shop .paper { position: relative; z-index: 2; width: min(420px, 92vw); max-height: 88vh; max-height: 88dvh; overflow-y: auto; padding: 20px 24px 8px; transform: rotate(-.4deg); animation: paperin .5s ease .12s both; }
+.shop.calm .cast figure, .shop.calm .paper { animation: none; }
+.shop h2 { margin: 0 40px 2px 0; font: 700 40px/1.05 var(--hand); }
+.shop .lead { margin: 0 0 14px; font: 400 16px/1.5 var(--th); color: #5c4a3c; }
+.shop .lead b { font-weight: 600; color: var(--ink); }
+.shop .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shop .row.solo { justify-content: flex-end; }   /* ห้ามใช้ชื่อ .end (= แผ่นจบรอบ ทับกระดาษเป็นเงาเทา) */
+.shop .price { margin: 0; display: grid; font: 600 16px var(--th); color: var(--ink); }
+.shop .price b { font: 800 40px/1 var(--en); color: #a2541f; margin-right: 2px; }
+.shop .price small { font: 400 12px var(--th); color: #8a7a6c; }
+.shop .go { min-height: 48px; padding: 0 22px; background: var(--green); color: var(--cream); border: 0; border-radius: 3px; font: 600 16px var(--th); cursor: pointer; }
+/* ปุ่มซื้อสีรุ้ง (เจ้าของ 16 ธ.ค. ดึก: "ใช้สีรุ้ง น่าเติมกว่า เหมือนเติมแล้วได้ของพิเศษจริง · ไม่ใช่ทั้งหน้า แค่ปุ่ม") = สีของรางวัลระดับสูงสุดในเกมกาชา
+   ตัวหนังสือสีหมึกเข้ม (อ่านออกทุกช่วงสี ขาวบนเหลืองอ่านไม่ออก) · รุ้งเลื่อนช้า 6 วิ + แสงวาบทุก 3.2 วิ · ลดการเคลื่อนไหว = รุ้งนิ่ง */
+.shop .go.rb { position: relative; overflow: hidden; background: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffd43b, #69db7c, #4dabf7, #9775fa, #f783ac, #ff6b6b, #ffa94d, #ffd43b, #69db7c, #4dabf7, #9775fa, #f783ac, #ff6b6b) 0 0 / 200% 100%;   /* รุ้ง 2 รอบในรูปกว้าง 2 เท่า = เห็นครบ 7 สีบนปุ่มทุกขณะ */ color: var(--ink); font-weight: 700; box-shadow: 0 2px 0 rgba(42, 29, 22, .45); animation: rbmove 6s linear infinite; }
+.shop .go.rb span { position: relative; z-index: 1; }
+.shop .go.rb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .6) 50%, transparent 62%); transform: translateX(-130%); animation: rbshine 3.2s ease-in-out 1s infinite; }
+/* ปุ่มเต็มกว้าง = ชั้นที่ 1 (หน้าขายชิ้นเดียว ไม่ใช่การ์ดรายการ · ข้อ 14 ใช้กับรายการสินค้า) · ราคาบนปุ่ม · คำยืนยันสั้นเหนือปุ่ม */
+.shop .go.wide { display: block; width: 100%; min-height: 56px; font-size: 18px; }
+.shop .go.wide b { font: 800 22px var(--en); }
+.shop .sure { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 8px; font: 500 14px var(--th); color: #4f6b5c; }
+.shop .sure i { width: 9px; height: 5px; margin-top: -3px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+@keyframes rbmove { to { background-position: 100% 0; } }   /* เลื่อนพอดี 1 รอบรุ้ง = วนต่อเนียน */
+@keyframes rbshine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+.shop .later, .shop .have { display: block; min-height: 44px; margin: 4px auto 0; padding: 0 16px; background: none; border: 0; color: #8a7a6c; font: 500 14px var(--th); cursor: pointer; }
+.shop .have { color: #6b5645; text-decoration: underline; text-underline-offset: 3px; }
+.shop .ib { position: absolute; top: 8px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: #7a6552; line-height: 1; cursor: pointer; }
+.shop .ib.info { right: 8px; } .shop .ib.prev { left: 8px; }
+.shop .ib svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shop .ib svg .dot { fill: currentColor; stroke: none; }
+.shop .ib:focus-visible, .shop .go:focus-visible, .shop .later:focus-visible, .shop .have:focus-visible, .shop .lineb:focus-visible { outline: 2px solid #a2541f; outline-offset: 2px; }
+/* หน้าจ่าย */
+.shop.v-pay, .shop.v-info { grid-template-rows: 1fr; align-items: center; }
+.shop.v-pay .paper { padding-top: 14px; text-align: center; }
+.shop .payh { margin: 8px 44px 10px; font: 600 20px/1.2 var(--th); color: var(--ink); }
+.shop .payh b { font: 800 28px var(--en); color: #a2541f; }
+.shop .qr { width: min(210px, 58vw); margin: 0 auto; padding: 4px; background: #fff; box-shadow: inset 0 0 0 1px #e3d8c4; }
 .shop .qr svg { display: block; width: 100%; height: auto; }
-.shop .pay ol { margin: 0; padding-left: 18px; font: 400 14px/1.5 var(--th); color: #3b2e25; }
-.shop .pay li { margin-bottom: 6px; }
-.shop .pay small { color: #8a7a6c; font-size: 12.5px; }
-.shop .pay a { color: #a2541f; font-weight: 600; }
-.shop .redeem .send { width: auto; padding: 0 12px; font: 600 14px var(--th); }
-.shop .fb { margin: 6px 0 0; font: 400 14px var(--th); color: var(--red); }
-@media (max-width: 480px) { .shop .pay { flex-direction: column; align-items: center; } .shop .qr { width: 170px; } .shop h2 { font-size: 30px; } }
+.shop .payee { margin: 8px 0 0; font: 500 14px var(--th); color: #5c4a3c; }
+.shop .scan { display: none; margin: 2px 0 0; font: 400 12px var(--th); color: #8a7a6c; }
+@media (pointer: coarse) { .shop .scan { display: block; } }
+.shop .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 12px; padding: 0; list-style: none; counter-reset: st; font: 500 14px var(--th); color: var(--ink); }
+.shop .steps li { counter-increment: st; display: flex; align-items: center; gap: 6px; }
+.shop .steps li::before { content: counter(st); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--cream); font: 700 12px/1 var(--en); }
+.shop .lineb { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #06c755; color: #fff; border-radius: 3px; font: 600 16px var(--th); text-decoration: none; }
+.shop .sm { margin: 6px 0 0; font: 400 12px var(--th); color: #8a7a6c; }
+.shop .redeem { margin: 4px 0 8px; text-align: left; }
+.shop .redeem .send { width: auto; height: 44px; padding: 0 12px; font: 600 14px var(--th); }
+.shop .fb { margin: 0 0 8px; font: 400 14px/1.5 var(--th); color: var(--red); }
+/* หน้า i (คำยาวทั้งหมดอยู่ที่นี่) */
+.shop.v-info .paper { padding-top: 52px; }
+.shop h3 { margin: 0 0 6px; font: 600 16px var(--th); color: #6b5645; }
+.shop .perks { margin: 0 0 14px; padding: 0; list-style: none; font: 400 14px/1.55 var(--th); }
+.shop .perks li { position: relative; padding: 2px 0 2px 22px; }
+.shop .perks li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 9px; height: 5px; border-left: 2px solid #a2541f; border-bottom: 2px solid #a2541f; transform: rotate(-45deg); }
+.shop .how { margin: 0 0 10px; padding-left: 20px; font: 400 14px/1.55 var(--th); }
+.shop .how li { margin-bottom: 4px; }
+.shop .note { margin: 0 0 10px; font: 400 14px/1.5 var(--th); color: #5c4a3c; }
+/* มือถือแนวตั้ง: คนตัวใหญ่ขึ้น ล้นขอบจอได้นิดหน่อย (ตัดไหล่ Dobbs/แขน Sam ไม่ตัดหน้า) · หัวเรื่องเล็กลงให้อยู่บรรทัดเดียว */
+@media (max-aspect-ratio: 3/4) {
+  .shop .cast { width: min(118vw, 560px); margin-bottom: -46px; }
+  .shop .cast figure { width: 46%; margin: 0 -9%; }
+  .shop .cast .c1 { width: 50%; }
+  .shop .cast figcaption { bottom: 56px; }
+}
+@media (max-width: 480px) { .shop h2 { font-size: 34px; } .shop .paper { padding-left: 20px; padding-right: 20px; } .shop .steps { gap: 4px 12px; } }
+@keyframes castin { from { opacity: 0; transform: translateY(28px); } }
+@keyframes paperin { from { opacity: 0; transform: translateY(14px) rotate(-.4deg); } }
+/* จอกว้าง (คอม): คนยืนซ้าย กระดาษขวา */
+@media (min-width: 820px) and (min-aspect-ratio: 5/4) {
+  .shop.v-teaser, .shop.v-owned { grid-template-rows: 1fr; grid-template-columns: minmax(0, 1fr) auto; padding: 0 max(6vw, 40px) 0 0; }
+  .shop .cast { width: min(780px, 56vw); height: 100%; margin: 0; align-self: end; justify-self: center; }
+  .shop .cast figure { align-self: flex-end; }
+  .shop .cast img { max-height: 76vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .shop .cast figcaption { bottom: 14%; font-size: 24px; }
+  .shop.v-teaser .paper, .shop.v-owned .paper { align-self: center; width: 400px; }
+}
+@media (prefers-reduced-motion: reduce) { .shop .cast figure, .shop .paper, .shop .go.rb, .shop .go.rb::after { animation: none; } .shop .go.rb::after { display: none; } }
+#walkjoy.pad ~ #walkhelp { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 168px); left: calc(max(18px, env(safe-area-inset-left)) + 8px); transform: none; max-width: calc(100vw - 52px); }
+
+/* ---------- มินิเกมแกะกระเป๋า (unpack.js · 16 ธ.ค.) · ชื่อคลาสขึ้นต้น up ทั้งหมด (กันชนคลาสกลางแบบ .back/.tip/.end ใน §220) ---------- */
+#unpack { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+#unpack .uptag { position: fixed; z-index: 41; margin: 0; padding: 3px 10px 4px; transform: translate(-50%, calc(-100% - 22px)); background: var(--paper); color: var(--ink); border-radius: 4px; font: 700 18px var(--en); white-space: nowrap; box-shadow: 0 2px 0 rgba(42, 29, 22, .45); pointer-events: none; }
+#unpack .uptag::after { content: ''; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: var(--paper); border-bottom: 0; }
+#unpack .upcard { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%) rotate(-.3deg); width: min(440px, 92vw); box-sizing: border-box; padding: 16px 20px 18px; background: var(--paper); color: var(--ink); border-radius: 5px; box-shadow: 0 3px 0 rgba(42, 29, 22, .35), 0 12px 30px rgba(0, 0, 0, .35); text-align: center; pointer-events: auto; }
+#unpack .upk { margin: 0 0 8px; font: 600 13px var(--th); letter-spacing: .06em; color: #9a6a2c; }
+#unpack .upk span { margin-left: 6px; color: #6b5f55; }
+#unpack .upword { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 6px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+#unpack .upword b { font: 800 38px/1.1 var(--en); }
+#unpack svg { width: 26px; height: 26px; flex: none; fill: none; stroke: #9a6a2c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; }
+#unpack svg path:first-child { fill: #9a6a2c; }
+#unpack .upth { margin: 4px 0 12px; font: 500 16px/1.5 var(--th); color: #4f463e; }
+#unpack .upsay { margin: 2px 0 6px; font: 700 21px/1.4 var(--en); cursor: pointer; }
+#unpack .upsay u { text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: #e0a64a; }
+#unpack .uphow { margin: 0 0 12px; font: 500 14px var(--th); color: #6b5f55; }
+#unpack .upfb { min-height: 24px; margin: 4px 0 0; font: 500 15px/1.5 var(--th); color: #6b5f55; }
+#unpack .upfb.good { color: #2f6b47; font-weight: 600; }
+#unpack .uph { margin: 0 0 4px; font: 700 40px/1 var(--hand); color: var(--ink); }
+#unpack .upchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 14px; }
+#unpack .upchip { min-height: 44px; padding: 0 14px; border: 1.5px solid #c9b48e; border-radius: 4px; background: #fffaf0; color: var(--ink); font: 700 16px var(--en); cursor: pointer; }
+#unpack .upgo { display: block; width: 100%; min-height: 50px; border: 0; border-radius: 4px; background: var(--ink); color: var(--cream); font: 600 17px var(--th); cursor: pointer; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+#unpack .upgo:active { transform: translateY(1px); }
+@media (max-width: 480px) { #unpack .upword b { font-size: 34px; } #unpack .upsay { font-size: 19px; } #unpack .upcard { padding: 14px 16px 16px; } }
+/* การ์ดเช้าวันจันทร์หลังแกะกระเป๋า (ui.js showMorning) */
+#morning { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(250, 238, 214, .97); color: #2b2119; text-align: center; font-family: var(--th); animation: mornIn .8s ease both; }
+#morning h2 { margin: 4px 0 10px; font: 700 30px var(--th); } #morning .kicker { margin: 0; color: #9a6a2c; }
+#morning .call { font-weight: 600; color: #b8402c; } #morning .next { color: #6b5f55; }
+#morning .again { margin-top: 10px; min-height: 48px; padding: 0 22px; border-radius: 4px; border: 0; background: #2b2119; color: #fbf5ea; font: 600 16px var(--th); cursor: pointer; }
+@keyframes mornIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #morning { animation: none; } }
+/* ช่องวัดผล ?fps=1 + คำเตือนเบราว์เซอร์ไม่ใช้การ์ดจอ (main.js · 16 ธ.ค.) */
+#fpsbox { position: fixed; right: 8px; top: 8px; z-index: 99; max-width: min(520px, 90vw); padding: 6px 10px; border-radius: 4px; background: rgba(0, 0, 0, .72); color: #e9ffe9; font: 600 12px/1.4 var(--mono); pointer-events: none; }
+#gpuwarn { position: fixed; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 98; display: flex; align-items: center; gap: 8px; width: min(560px, 94vw); box-sizing: border-box; padding: 6px 6px 6px 14px; border-radius: 5px; background: #fff3d6; color: #2a1d16; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); font: 500 14px/1.45 var(--th); }
+#gpuwarn p { margin: 0; flex: 1; } #gpuwarn button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: #2a1d16; font-size: 18px; cursor: pointer; }
