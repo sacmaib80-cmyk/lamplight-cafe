@@ -915,3 +915,256 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); out
 #doorcap .th { margin: 4px 0 0; font: 400 14.5px Mali, sans-serif; color: #5d5148; }
 #walkfade { position: fixed; inset: 0; z-index: 50; background: #0b0807; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 #walkfade.on { opacity: 1; }
+
+/* ---------- สมุดคำ (deck.js · 17 ธ.ค. 2026) ----------
+   การ์ด: หน้า = รูปของจริง บนพื้นสีของคำ · พลิก = คำอังกฤษ (แตะอีกที = ไทย) · --f = ความสด 1..0 → สีจางเป็นเทา
+   คำใหม่ (ยังไม่เคยพลิก) = ขอบทองเรือง + แสงวาบผ่าน · ดาว 3 ดวงมุมขวาล่าง = จำได้แน่นแค่ไหน */
+.wcard { --f: 1; position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; transition: transform .2s; }
+.wcard:active { transform: scale(.97); }
+.wcard .wf, .wcard .wb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .45s cubic-bezier(.3,.1,.25,1); overflow: hidden;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hue) 45%, #e6d6b8), 0 3px 0 rgba(42, 29, 22, .28), 0 8px 16px rgba(0, 0, 0, .22); }
+/* จางเฉพาะพื้นกับรูป · ดาวทองตลอด (ดาว = จำได้แน่นแค่ไหน · สี = สดแค่ไหน สองอย่างไม่ปนกัน) */
+.wcard .wf { background: #e9e4dc; }
+.wcard .wf::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--hue) 18%, #fffaf0) 0 34%, color-mix(in srgb, var(--hue) 62%, #fff3dc) 100%); filter: grayscale(calc(1 - var(--f))) brightness(calc(.86 + .14 * var(--f))); transition: filter .9s ease; }
+.wcard .wf img { position: relative; width: 86%; height: 78%; object-fit: contain; margin-top: -6%; filter: grayscale(calc(1 - var(--f))) brightness(calc(.8 + .2 * var(--f))) drop-shadow(0 4px 3px rgba(0, 0, 0, .18)); transition: filter .9s ease; pointer-events: none; }
+.wcard .wb { transform: rotateY(180deg); background: #fff9ee; padding: 10px 8px 22px; box-sizing: border-box; gap: 6px; }
+.wcard .wb::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--hue); }
+.wcard .wb b { font: 800 clamp(15px, 4.6vw, 21px)/1.1 var(--en); text-align: center; overflow-wrap: anywhere; }
+.wcard .wb em { font: 500 13px/1.35 var(--th); font-style: normal; color: #6b5f55; text-align: center; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
+.wcard.th .wb em { opacity: 1; transform: none; }
+.wcard.flip .wf { transform: rotateY(-180deg); }
+.wcard.flip .wb { transform: rotateY(0deg); }
+.wcard .ws { position: absolute; z-index: 2; right: 7px; bottom: 6px; display: flex; gap: 1px; font-style: normal; }
+.wcard .ws b { display: block; width: 14px; height: 14px; }
+.wcard .ws svg { width: 100%; height: 100%; fill: rgba(255, 255, 255, .55); stroke: rgba(42, 29, 22, .28); stroke-width: 1.2; }
+.wcard .ws b.on svg { fill: #f2b23c; stroke: #a8691a; filter: drop-shadow(0 1px 0 rgba(120, 70, 10, .45)); }
+.wcard.new .wf { box-shadow: inset 0 0 0 2px #ffd57e, 0 0 0 2px rgba(255, 205, 110, .55), 0 0 18px rgba(255, 196, 92, .65), 0 3px 0 rgba(42, 29, 22, .28); }
+.wcard.new .wf::after { content: ''; position: absolute; inset: -40%; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .7) 50%, transparent 58%); transform: translateX(-60%); animation: wshine 2.6s ease-in-out infinite; pointer-events: none; }
+@keyframes wshine { 0%, 40% { transform: translateX(-60%); } 75%, 100% { transform: translateX(60%); } }
+.wcard.lvup .ws b.on:last-of-type, .wcard .ws.pop b.on:last-of-type { animation: wstar .7s cubic-bezier(.3, 1.6, .5, 1) .25s both; }
+.wcard.lvup .ws b.on, .wcard .ws.pop b.on { transform-origin: 50% 55%; }
+@keyframes wstar { 0% { transform: scale(0) rotate(-40deg); } 100% { transform: scale(1) rotate(0); } }
+.wcard.right .wf, .wcard.right .wb { box-shadow: inset 0 0 0 3px #4f9a62, 0 0 0 3px rgba(79, 154, 98, .35), 0 3px 0 rgba(42, 29, 22, .28); }
+.wcard.wrong { animation: wshake .4s; }
+.wcard.hint .wf { animation: whint 1s ease-in-out infinite; }
+@keyframes wshake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes whint { 50% { box-shadow: inset 0 0 0 3px #ffbf4d, 0 0 0 5px rgba(255, 191, 77, .45), 0 3px 0 rgba(42, 29, 22, .28); } }
+
+#deckbtn { position: fixed; z-index: 60; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); width: 54px; height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px 10px 10px 14px;
+  background: linear-gradient(160deg, #8a5a38, #5e3c26); box-shadow: inset 0 0 0 2px #4d311f, inset 5px 0 0 #4d311f, 0 3px 0 rgba(0, 0, 0, .35), 0 8px 18px rgba(0, 0, 0, .3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#deckbtn[hidden] { display: none; }
+body:has(#hud:not([hidden])) #deckbtn { top: calc(max(12px, env(safe-area-inset-top)) + 66px); left: 14px; }   /* ในร้าน: ใต้แถบปุ่มบน */
+#deck .dfill { margin: 6px 0 22px; font: 700 22px/1.5 var(--en); text-align: center; }
+#deck .dfill u { display: inline-block; min-width: 3.2em; text-decoration: none; border-bottom: 3px solid #e0a64a; color: #2f6b47; }
+#deck .dfill u.ok { border-color: #4f9a62; }
+#deckbtn svg { width: 28px; height: 28px; margin-left: 4px; fill: none; stroke: var(--cream); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#deckbtn b { position: absolute; top: -7px; right: -7px; min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box; border-radius: 12px; background: var(--amber); color: var(--ink); font: 800 14px/24px var(--en); text-align: center; box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+#deckbtn.got { animation: wgot .6s cubic-bezier(.3, 1.7, .5, 1); }
+#deckbtn.got b { animation: wbadge .6s ease-out; }
+@keyframes wgot { 0% { transform: scale(1); } 35% { transform: scale(1.22) rotate(-6deg); } 100% { transform: scale(1); } }
+@keyframes wbadge { 0% { box-shadow: 0 0 0 0 rgba(255, 201, 121, .9); } 100% { box-shadow: 0 0 0 14px rgba(255, 201, 121, 0); } }
+.flycard { position: fixed; left: 0; top: 0; z-index: 70; width: 116px; height: 150px; pointer-events: none; will-change: transform; }
+.flycard .wcard { height: 100%; }
+
+#deck { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); box-sizing: border-box; background: rgba(16, 11, 8, .74); animation: dkin .25s ease-out; }
+@keyframes dkin { from { opacity: 0; } }
+#deck .dk { width: min(540px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 14px 16px 18px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 3px 0 rgba(42, 29, 22, .35), 0 16px 40px rgba(0, 0, 0, .45); }
+#deck header { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+#deck h2 { margin: 0; font: 600 22px var(--th); }
+#deck .dn { font: 500 14px var(--th); color: #8a7a6a; }
+#deck .dx { margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: #6b5f55; font: 400 30px/1 var(--en); cursor: pointer; }
+#deck .dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 12px; margin: 0 0 18px; }
+#deck .dempty { grid-column: 1 / -1; text-align: center; color: #8a7a6a; }
+#deck .dgo, #deck .dnext { position: relative; display: block; width: 100%; min-height: 52px; border: 0; border-radius: 4px; background: var(--ink); color: var(--cream); font: 600 18px var(--th); cursor: pointer; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+#deck .dgo b { display: inline-block; min-width: 24px; height: 24px; margin-left: 10px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: var(--amber); color: var(--ink); font: 800 14px/24px var(--en); vertical-align: 2px; }
+#deck .dkq header { margin-bottom: 18px; }
+#deck .ddots { display: flex; gap: 8px; margin: 0; }
+#deck .ddots i { width: 11px; height: 11px; border-radius: 50%; background: #d9ccb4; }
+#deck .ddots i.ok { background: #4f9a62; }
+#deck .ddots i.now { background: var(--ink); transform: scale(1.2); }
+#deck .dear { display: grid; place-items: center; width: 104px; height: 104px; margin: 4px auto 24px; border: 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffd99a, #f0a943); box-shadow: 0 4px 0 #b7731f, 0 10px 22px rgba(160, 90, 20, .35); cursor: pointer; animation: dear 1.8s ease-in-out infinite; }
+#deck .dear svg { width: 48px; height: 48px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#deck .dear svg path:first-child { fill: var(--ink); }
+@keyframes dear { 50% { transform: scale(1.05); } }
+#deck .dopts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#deck .dpic { width: min(170px, 46vw); margin: 0 auto 22px; }
+#deck .dwords { display: grid; gap: 10px; }
+#deck .dword { min-height: 54px; border: 2px solid #d6c4a2; border-radius: 6px; background: #fffaf0; color: var(--ink); font: 800 21px var(--en); cursor: pointer; }
+#deck .dword.right { border-color: #4f9a62; background: #eaf5ec; }
+#deck .dword.wrong { animation: wshake .4s; border-color: #c9765c; }
+#deck .dword.hint { animation: wwordhint 1s ease-in-out infinite; }
+@keyframes wwordhint { 50% { border-color: #ffbf4d; box-shadow: 0 0 0 4px rgba(255, 191, 77, .4); } }
+#deck .dkfin h2 { font: 600 22px var(--th); }
+
+/* หน้าจบมินิเกมกระเป๋า: การ์ด 5 ใบแทนรายการคำ */
+#unpack .updeck { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 8px 0 16px; }
+#unpack .updeck .wcard .wb b { font-size: 13px; }
+#unpack .updeck .wcard .ws b { width: 11px; height: 11px; }
+#unpack .updeck .wcard .ws { right: 4px; bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .wcard.new .wf::after, #deck .dear, .wcard.hint .wf { animation: none; } }
+
+/* ---------- มินิเกมสอนคำตอน Luna ถาม (lesson.js · 17 ธ.ค. 2026) ----------
+   ปุ่มขอตัวช่วยมีรูปคำที่จะได้เรียน · แผ่นกระดาษครีมเลื่อนขึ้นครึ่งล่าง (Luna ยังเห็นข้างบน) · ตัวอักษร = แผ่นไม้เล็กๆ แบบเคาน์เตอร์ร้าน
+   เรียนจบ: ช่องตอบเหลือชิ้นคำ (รูป + คำ) ให้ต่อเอง */
+.chips .ask.learn { min-height: 44px; gap: 0; padding: 5px 14px 5px 7px; }
+.chips .ask.learn img { width: 32px; height: 32px; object-fit: contain; border-radius: 7px; background: rgba(251, 245, 234, .94); box-shadow: 0 0 0 1.5px rgba(24, 16, 12, .5); }
+.chips .ask.learn img + img { margin-left: -9px; transform: rotate(6deg); }
+.chips .ask.learn span { margin-left: 9px; }
+.chips.pieces { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.chip.piece { min-height: 44px; gap: 7px; padding: 5px 14px 5px 6px; }
+.chip.piece:not(:has(img)) { padding-left: 14px; }
+.chip.piece b { font: 800 18px/1 var(--en); }
+.chip.piece img { width: 32px; height: 32px; object-fit: contain; border-radius: 7px; background: rgba(251, 245, 234, .94); }
+@media (min-width: 521px) { .chips.pieces { justify-content: center; } }
+#ui.lesson .talk { visibility: hidden; }
+
+#lesson { position: fixed; left: 0; right: 0; bottom: 0; z-index: 64; display: flex; justify-content: center; pointer-events: none; }
+#lesson .lk { pointer-events: auto; width: min(560px, 100%); box-sizing: border-box; padding: 4px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--paper); color: var(--ink); border-radius: 18px 18px 0 0;
+  box-shadow: 0 -2px 0 rgba(42, 29, 22, .22), 0 -14px 40px rgba(0, 0, 0, .4); transform: translateY(105%); transition: transform .38s cubic-bezier(.2, .9, .3, 1); }
+#lesson.on .lk { transform: none; }
+#lesson.out .lk { transform: translateY(105%); transition: transform .3s ease-in; }
+@media (min-width: 700px) and (min-height: 600px) { #lesson { bottom: 14px; } #lesson .lk { border-radius: 16px; padding-bottom: 18px; } }
+#lesson header { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+#lesson .ldots { display: flex; gap: 7px; margin: 0; }
+#lesson .ldots i { width: 10px; height: 10px; border-radius: 50%; background: #d9ccb4; transition: background .3s, transform .3s; }
+#lesson .ldots i.ok { background: #4f9a62; }
+#lesson .ldots i.now { background: var(--ink); transform: scale(1.2); }
+#lesson .lx { margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: #6b5f55; font: 400 30px/1 var(--en); cursor: pointer; }
+#lesson .lq { margin: -4px 0 12px; font: 700 17px/1.4 var(--en); text-align: center; color: #7a6a5a; }
+#lesson .lq .lw { color: var(--ink); padding: 0 2px; border-bottom: 3px dotted #cdb894; transition: color .4s, border-color .4s, background .4s; }
+#lesson .lq .lw.got { color: color-mix(in srgb, var(--hue) 72%, #2a1d16); border-bottom: 3px solid var(--hue); background: color-mix(in srgb, var(--hue) 14%, transparent); border-radius: 3px 3px 0 0; }
+#lesson .lbody { min-height: 270px; display: grid; place-items: center; }
+#lesson .lbody > div { animation: lin .3s ease-out; }
+@keyframes lin { from { opacity: 0; transform: translateX(18px); } }
+
+/* รูปคำ (แตะ = ฟังอีกครั้ง) */
+#lesson .lpic { width: 112px; height: 112px; padding: 0; border: 0; border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--hue) 16%, #fffaf0) 0 40%, color-mix(in srgb, var(--hue) 55%, #fff3dc) 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hue) 45%, #e6d6b8), 0 3px 0 rgba(42, 29, 22, .25); }
+#lesson .lpic img { width: 88%; height: 88%; object-fit: contain; pointer-events: none; }
+#lesson .lpic.sm { width: 66px; height: 66px; border-radius: 12px; }
+#lesson .lpic.bounce { animation: lbounce .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lbounce { 40% { transform: scale(1.12) rotate(-4deg); } }
+
+/* 1) เรียงตัวอักษร */
+#lesson .lspell { display: grid; justify-items: center; gap: 12px; }
+#lesson .lslots { display: flex; gap: 8px; margin: 0; }
+#lesson .lslots i { width: 46px; height: 52px; display: grid; place-items: center; border-bottom: 4px solid #d6c4a2; font: 800 32px/1 var(--en); font-style: normal; color: var(--ink); }
+#lesson .lslots i.on { border-color: var(--hue); animation: lpop .32s cubic-bezier(.3, 1.6, .5, 1); }
+#lesson .lslots.done i { color: color-mix(in srgb, var(--hue) 75%, #2a1d16); border-color: #4f9a62; }
+@keyframes lpop { from { transform: translateY(14px) scale(.6); opacity: 0; } }
+#lesson .ltiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 2px 0 0; }
+#lesson .ltile { position: relative; width: 56px; height: 58px; border: 0; border-radius: 8px; background: linear-gradient(#fffaf0, #f1e2c8); color: var(--ink); font: 800 29px/1 var(--en); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1.5px #d9c39c, 0 4px 0 #b99b6c, 0 7px 10px rgba(42, 29, 22, .18); transition: transform .12s, opacity .22s; }
+#lesson .ltile:active { transform: translateY(2px); box-shadow: inset 0 0 0 1.5px #d9c39c, 0 2px 0 #b99b6c; }
+#lesson .ltile.used { opacity: 0; transform: scale(.6) translateY(-20px); }
+#lesson .ltile.wrong { animation: wshake .4s; }
+#lesson .ltile.hint { animation: ltilehint 1s ease-in-out infinite; }
+@keyframes ltilehint { 50% { box-shadow: inset 0 0 0 2px #ffbf4d, 0 4px 0 #b99b6c, 0 0 0 5px rgba(255, 191, 77, .45); } }
+#lesson .lhand { position: absolute; left: 46%; top: 52%; width: 38px; height: 46px; fill: #fff8ec; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); pointer-events: none; animation: ltap 1.5s ease-in-out both; }
+@keyframes ltap { 0% { transform: translate(46px, 70px); opacity: 0; } 30% { opacity: 1; } 55% { transform: translate(0, 0); } 70% { transform: translate(0, 4px) scale(.9); } 100% { transform: translate(0, 0); opacity: 1; } }
+
+/* 2) พูด */
+#lesson .lsay { display: grid; justify-items: center; gap: 10px; }
+#lesson .lword { display: flex; align-items: center; gap: 14px; margin: 0; }
+#lesson .lword b { font: 800 40px/1 var(--en); color: color-mix(in srgb, var(--hue) 72%, #2a1d16); }
+#lesson .lmic { position: relative; width: 94px; height: 94px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 40% 35%, #ffd99a, #f0a943); box-shadow: 0 4px 0 #b7731f, 0 10px 22px rgba(160, 90, 20, .35); transition: background .3s, box-shadow .3s; }
+#lesson .lmic svg { width: 42px; height: 42px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#lesson .lmic.on::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 3px solid #f0a943; animation: lring 1.1s ease-out infinite; }
+@keyframes lring { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+#lesson .lmic.ok { background: radial-gradient(circle at 40% 35%, #a8e2b6, #4f9a62); box-shadow: 0 4px 0 #2f6b47, 0 10px 22px rgba(47, 107, 71, .3); }
+#lesson .lmic.ok svg, #lesson .lmic.self svg { stroke-width: 2.6; }
+#lesson .lmic.bad { animation: wshake .4s; }
+#lesson .lheard { min-height: 24px; margin: 0; font: 500 15px/1.5 var(--th); color: #6b5f55; text-align: center; }
+#lesson .lheard s { font: 700 17px var(--en); color: #b8402c; }
+#lesson .lheard .hit { font: 700 17px var(--en); color: #2f6b47; }
+#lesson .lskip { min-height: 44px; margin-top: -8px; padding: 0 18px; border: 0; background: none; color: #8a7a6a; font: 500 15px var(--th); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#lesson .lskip[hidden] { display: none; }
+
+/* 3) ฟังแล้วแตะรูป · ทดสอบข้อเดียว */
+#lesson .lpick { display: grid; justify-items: center; gap: 14px; width: 100%; }
+#lesson .lear { display: grid; place-items: center; width: 78px; height: 78px; border: 0; border-radius: 50%; cursor: pointer; background: radial-gradient(circle at 40% 35%, #ffd99a, #f0a943); box-shadow: 0 4px 0 #b7731f, 0 8px 18px rgba(160, 90, 20, .3); }
+#lesson .lear svg { width: 38px; height: 38px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#lesson .lear svg path:first-child { fill: var(--ink); }
+#lesson .lopts { display: grid; grid-template-columns: repeat(2, minmax(0, 128px)); justify-content: center; gap: 18px; width: 100%; }
+#lesson .lbig { width: 128px; }
+#lesson .lwords { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(320px, 100%); }
+#lesson .lword1 { min-height: 54px; border: 2px solid #d6c4a2; border-radius: 6px; background: #fffaf0; color: var(--ink); font: 800 22px var(--en); cursor: pointer; }
+#lesson .lword1.right { border-color: #4f9a62; background: #eaf5ec; }
+#lesson .lword1.wrong { animation: wshake .4s; border-color: #c9765c; }
+#lesson .lword1.hint { animation: wwordhint 1s ease-in-out infinite; }
+@media (max-height: 700px) {
+  #lesson .lbody { min-height: 224px; }
+  #lesson .lpic { width: 92px; height: 92px; } #lesson .lpic.sm { width: 56px; height: 56px; }
+  #lesson .lopts { grid-template-columns: repeat(2, minmax(0, 104px)); } #lesson .lbig { width: 104px; }
+  #lesson .lear { width: 62px; height: 62px; } #lesson .lmic { width: 80px; height: 80px; }
+  #lesson .lq { font-size: 15.5px; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { #lesson .lk, #lesson .lbody > div { transition: none; animation: none; } #lesson .lmic.on::after, #lesson .ltile.hint { animation: none; } #lesson .lhand { animation: none; } }
+/* บทเรียนประโยค (17 ธ.ค. · "Can I have …?"): เรียงคำเป็นประโยค · พูดทั้งประโยค · เติมวลีในประโยคใหม่ */
+#lesson .lbuild { gap: 10px; }
+#lesson .lbuild .lslots { flex-wrap: wrap; justify-content: center; gap: 6px 8px; max-width: 100%; }
+#lesson .lbuild .lslots i { width: auto; min-width: calc(var(--n) * .58em + 10px); height: 40px; padding: 0 2px; font-size: 22px; border-bottom-width: 3px; }
+#lesson .lbuild .ltiles { gap: 8px; }
+#lesson .lbuild .ltile { width: auto; height: 50px; padding: 0 14px; font-size: 20px; }
+#lesson .lsay.long .lword { max-width: 100%; }
+#lesson .lsay.long .lword b { font-size: 24px; line-height: 1.25; }
+#lesson .lheard .miss { font: 700 17px var(--en); color: #b8402c; text-decoration: underline wavy rgba(184, 64, 44, .5); }
+#lesson .lheard .hit + .hit, #lesson .lheard .miss + .hit, #lesson .lheard .hit + .miss { margin-left: 0; }
+#lesson .lfill { display: grid; justify-items: center; gap: 18px; width: 100%; }
+#lesson .lsent { margin: 0; font: 700 22px/1.5 var(--en); text-align: center; }
+#lesson .lsent u { display: inline-block; min-width: 4.4em; text-decoration: none; border-bottom: 3px solid #e0a64a; color: #2f6b47; }
+#lesson .lsent u.ok { border-color: #4f9a62; }
+#lesson .lfill .lwords { grid-template-columns: 1fr; width: min(300px, 100%); }
+@media (max-height: 700px) { #lesson .lbuild .ltile { height: 46px; } #lesson .lfill { gap: 12px; } #lesson .lfill .lword1 { min-height: 48px; } }
+/* ขั้นรู้จักคำ (meet · 17 ธ.ค.): การ์ดเรียงแถว แตะทีละใบ = ได้ยิน + ความหมายไทยโผล่ใต้คำ · ใบที่ยังไม่แตะใบแรกเรือง */
+#lesson .lmeet { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 132px)); justify-content: center; gap: 12px; width: 100%; }
+#lesson .lm1 { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 6px 10px; border: 0; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: color-mix(in srgb, var(--hue) 16%, #fffaf0); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hue) 45%, #e6d6b8), 0 3px 0 color-mix(in srgb, var(--hue) 40%, #c9b48e); color: var(--ink); transition: transform .15s; }
+#lesson .lm1:active { transform: translateY(2px); }
+#lesson .lmi { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; }
+#lesson .lmi img { width: 92%; height: 92%; object-fit: contain; pointer-events: none; }
+#lesson .lm1 b { font: 800 21px/1.15 var(--en); color: color-mix(in srgb, var(--hue) 70%, #2a1d16); text-align: center; }
+#lesson .lm1 em { min-height: 1.4em; font: 500 14px/1.35 var(--th); font-style: normal; color: #6b5f55; text-align: center; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; }
+#lesson .lm1.seen em { opacity: 1; transform: none; }
+#lesson .lm1.seen { animation: lpop .32s cubic-bezier(.3, 1.6, .5, 1); }
+#lesson .lm1.hint { animation: lmeethint 1.3s ease-in-out infinite; }
+#lesson .lmeet.done .lm1 { box-shadow: inset 0 0 0 2.5px #4f9a62, 0 3px 0 #2f6b47; }
+#lesson .lm1 .lhand { left: 50%; top: 58%; animation: ltap 1.5s ease-in-out both, lpoint 1.1s 1.5s ease-in-out infinite; }
+@keyframes lpoint { 50% { transform: translate(0, 5px) scale(.92); } }
+@keyframes lmeethint { 50% { box-shadow: inset 0 0 0 3px var(--hue), 0 3px 0 color-mix(in srgb, var(--hue) 40%, #c9b48e), 0 0 0 6px color-mix(in srgb, var(--hue) 22%, transparent); } }
+@media (max-height: 700px) { #lesson .lmeet { grid-template-columns: repeat(var(--n), minmax(0, 108px)); gap: 10px; } #lesson .lm1 b { font-size: 18px; } #lesson .lm1 em { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { #lesson .lm1.hint, #lesson .lm1.seen { animation: none; } #lesson .lm1.hint { box-shadow: inset 0 0 0 3px var(--hue), 0 3px 0 #c9b48e; } }
+/* ปุ่มแปลทั้งประโยค: โผล่ช้าๆ หลังค้างนาน (คั่วอ่อนเท่านั้น) */
+.sub .trall.pop { animation: trin .5s ease-out; }
+@keyframes trin { from { opacity: 0; } }
+/* ฟังแล้วแตะรูป 3 ใบ (small/medium/large): แถวเดียว ไม่ซ้อนสองแถวจนแผ่นทับหน้า Luna */
+#lesson .lopts[style*="--n:3"] { grid-template-columns: repeat(3, minmax(0, 118px)); gap: 10px; }
+@media (max-height: 700px) { #lesson .lopts[style*="--n:3"] { grid-template-columns: repeat(3, minmax(0, 96px)); } }
+#scene .tr.pop { animation: trin .5s ease-out; }
+/* ฉากยาม/หอ: ปุ่มขอตัวช่วยบทเรียน + ชิ้นคำ (17 ธ.ค.) · แผ่นบทเรียนขึ้น = ซ่อนกล่องคุยของฉาก */
+#scene.lesson .talk { visibility: hidden; }
+#scene .chips.pieces { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+#scene .chip.piece { flex-direction: row; align-items: center; gap: 7px; min-height: 44px; }
+#scene .chip.piece b { font: 800 17px/1 Nunito, sans-serif; }
+#scene .chips .ask.learn { align-self: flex-end; }
+@media (min-width: 521px) { #scene .chips.pieces { justify-content: center; } #scene .chips .ask.learn { align-self: center; } }
+/* บทสะกดชื่อ (17 ธ.ค.): ตัวอักษรของชื่อเป็นบล็อกไม้ แตะ = ได้ยินชื่อตัว + คำอ่านไทยโผล่ใต้ตัว · ฟังแล้วแตะตัวที่ได้ยิน (มีตัวเสียงคล้าย) */
+#lesson .lletters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 420px; margin: 0 auto; }
+#lesson .lletters .lm1 { --hue: #7a6fd0; min-width: 64px; min-height: 84px; padding: 10px 8px 6px; border-radius: 10px; background: linear-gradient(#fffaf0, #f1e2c8); box-shadow: inset 0 0 0 1.5px #d9c39c, 0 4px 0 #b99b6c, 0 7px 10px rgba(42, 29, 22, .16); }
+#lesson .lletters .lm1 b { font: 800 34px/1 var(--en); color: var(--ink); }
+#lesson .lletters .lm1 em { font-size: 14px; min-height: 1.3em; color: #5b4fb0; white-space: nowrap; }
+#lesson .lletters.done .lm1 { box-shadow: inset 0 0 0 2.5px #4f9a62, 0 4px 0 #2f6b47; }
+#lesson .labc .lopts { grid-template-columns: repeat(3, 88px); gap: 14px; }
+#lesson .labc .lch { position: relative; display: grid; place-items: center; align-content: center; gap: 2px; height: 88px; border: 0; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(#fffaf0, #f1e2c8); color: var(--ink); box-shadow: inset 0 0 0 1.5px #d9c39c, 0 4px 0 #b99b6c, 0 7px 10px rgba(42, 29, 22, .18); transition: transform .12s; }
+#lesson .labc .lch b { font: 800 42px/1 var(--en); }
+#lesson .labc .lch em { font: 500 14px/1.2 var(--th); font-style: normal; color: #6b5f55; }
+#lesson .labc .lch:active { transform: translateY(2px); }
+#lesson .labc .lch.right { box-shadow: inset 0 0 0 3px #4f9a62, 0 4px 0 #2f6b47; }
+#lesson .labc .lch.right em { color: #2f6b47; }
+#lesson .labc .lch.wrong { animation: wshake .4s; }
+#lesson .labc .lch.hint { animation: ltilehint 1s ease-in-out infinite; }
+@media (max-height: 700px) { #lesson .lletters .lm1 { min-width: 56px; min-height: 74px; } #lesson .lletters .lm1 b { font-size: 29px; } #lesson .labc .lopts { grid-template-columns: repeat(3, 76px); } #lesson .labc .lch { height: 76px; } #lesson .labc .lch b { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) { #lesson .labc .lch.hint { animation: none; box-shadow: inset 0 0 0 3px #f0a943, 0 4px 0 #b99b6c; } }
